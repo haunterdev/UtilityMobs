@@ -229,6 +229,32 @@ public class IssueTests {
         helper.succeed();
     }
 
+    // ---- #11: block golems break at the pitch of their block ----
+
+    /// Vanilla breaks a block at pitch * 0.8 and stone's own pitch is 1, so a hit stone golem plays 0.8.
+    @PrefixGameTestTemplate(false)
+    @GameTest(template = "arena16")
+    public static void blockGolemHitPitch(GameTestHelper helper) {
+        floor(helper);
+        EntityUtilityGolem golem = helper.spawn(ModEntities.STONE_GOLEM.get(), new Vec3(8.0, 1.0, 8.0));
+        golem.setNoAi(true);
+        List<Float> pitches = new ArrayList<>();
+        Consumer<PlayLevelSoundEvent.AtPosition> listener = event -> {
+            if (event.getSound() != null && event.getSound().value() == SoundEvents.STONE_BREAK) {
+                pitches.add(event.getOriginalPitch());
+            }
+        };
+        MinecraftForge.EVENT_BUS.addListener(listener);
+        try {
+            golem.hurt(golem.damageSources().generic(), 1.0F);
+        }
+        finally {
+            MinecraftForge.EVENT_BUS.unregister(listener);
+        }
+        check(helper, pitches.size() == 1 && Math.abs(pitches.get(0) - 0.8F) < 1e-4F, "#11: a hit stone golem did not play one stone break at pitch 0.8, heard " + pitches);
+        helper.succeed();
+    }
+
     private static Item repairItem(EntityUtilityGolem golem) {
         try {
             Method method = EntityUtilityGolem.class.getDeclaredMethod("getRepairItem");

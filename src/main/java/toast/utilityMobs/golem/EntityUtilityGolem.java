@@ -137,9 +137,8 @@ public abstract class EntityUtilityGolem extends EntityGolem implements IEntityO
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
         SoundType type = this.getGolemSoundType();
-        // Use the block BREAK sound (not the quiet dig "hit" sound, which read as a footstep - issue #1/#4
-        // follow-up). playHurtSound below plays it lighter/higher so a hit sounds like the block chipping
-        // while death (getDeathSound) is the full break.
+        // The block's break sound; its "hit" sound is as quiet as a footstep. playHurtSound plays it quieter
+        // than the death break.
         return type == null ? SoundEvents.ENTITY_IRONGOLEM_HURT : type.getBreakSound();
     }
 
@@ -156,10 +155,9 @@ public abstract class EntityUtilityGolem extends EntityGolem implements IEntityO
             super.playHurtSound(source);
             return;
         }
-        // Block-typed golem: a hit chips the block. Play the BREAK sound quieter than the death break, but
-        // at nearly the same pitch. It used to be pitched UP (x1.2) against vanilla's x0.8, which is why
-        // e.g. the bound soul's sand break sounded shrill next to a real sand block (issue #11).
-        this.playSound(type.getBreakSound(), type.getVolume() * 0.7F, type.getPitch() * 0.9F);
+        // Block-typed golem: a hit chips the block. The break sound plays quieter than the death break, at the
+        // 0.8 pitch vanilla breaks a block with, so both match that block breaking (issue #11).
+        this.playSound(type.getBreakSound(), type.getVolume() * 0.7F, type.getPitch() * 0.8F);
     }
 
     /// Vanilla plays a block's break sound at (volume + 1) / 2 and pitch * 0.8 (see Block.harvestBlock).

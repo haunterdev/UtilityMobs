@@ -58,7 +58,7 @@ The built jar lands in `build/libs/`. Compiling needs a deobfuscated Patchouli 1
 ## Credits
 
 - Original Utility Mobs mod by **FatherToast** ([CurseForge](https://www.curseforge.com/minecraft/mc-mods/utility-mobs)).
-- 1.12.2 port and Redux additions by **xy**.
+- 1.12.2 port and Redux additions by **haunterdev**.
 
 ## License
 

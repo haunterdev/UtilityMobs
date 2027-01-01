@@ -50,7 +50,7 @@ The built jar lands in `build/libs/`. Patchouli is pulled from the BlameJared ma
 ## Credits
 
 - Original Utility Mobs mod by **FatherToast** ([CurseForge](https://www.curseforge.com/minecraft/mc-mods/utility-mobs)).
-- Redux additions and the 1.12.2 and 1.20.1 Forge ports by **Xy**.
+- Redux additions and the 1.12.2 and 1.20.1 Forge ports by **haunterdev**.
 
 ## License
 
